@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["apps/api/src/career"]
+
+[project]
+name = "agentes-de-vagas-api"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.34,<1",
+  "strawberry-graphql[fastapi]>=0.280,<1",
+  "pydantic-settings>=2.8,<3",
+  "firebase-admin>=6.7,<8",
+  "google-cloud-firestore>=2.20,<3",
+  "google-cloud-storage>=3,<4",
+  "pypdf>=6,<7",
+  "google-cloud-tasks>=2.19,<3",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "httpx>=0.28,<1", "ruff>=0.11,<1", "mypy>=1.15,<2", "pip-audit>=2.9,<3", "reportlab>=4,<5"]
+
+[tool.pytest.ini_options]
+pythonpath = ["apps/api/src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+ignore = ["E501", "S101", "B008"]
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "apps/api/src"
+ignore_missing_imports = true
+check_untyped_defs = true

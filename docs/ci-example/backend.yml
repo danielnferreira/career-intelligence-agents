@@ -1,0 +1,84 @@
+name: backend
+on:
+  pull_request:
+  push:
+    branches: [main, develop/codex]
+permissions:
+  contents: read
+  pull-requests: read
+concurrency:
+  group: backend-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: apps/api/src
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9
+        with:
+          version: 0.11.21
+          python-version: '3.12'
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy apps/api/src
+      - run: uv run python -m pytest tests/backend -q
+      - run: uv run scripts/export_contracts.py && git diff --exit-code -- packages/contracts
+      - run: uv run python -m pip_audit
+      - uses: gitleaks/gitleaks-action@dcedce43c6f43de0b836d1fe38946645c9c638dc
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: 'false'
+      - name: Build container and smoke liveness
+        run: |
+          docker build -f apps/api/Dockerfile -t career-api:test .
+          docker run -d --name career-api -p 8080:8080 career-api:test
+          for attempt in $(seq 1 20); do
+            if curl --fail http://localhost:8080/health/live; then exit 0; fi
+            sleep 1
+          done
+          docker logs career-api
+          exit 1
+      - name: Scan container vulnerabilities
+        uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8
+        with:
+          image-ref: career-api:test
+          severity: CRITICAL,HIGH
+          exit-code: '1'
+          ignore-unfixed: false
+  firestore-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: apps/api/src
+      FIRESTORE_EMULATOR_HOST: 127.0.0.1:8787
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9
+        with:
+          version: 0.11.21
+          python-version: '3.12'
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db
+        with:
+          install_components: cloud-firestore-emulator
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: uv sync --frozen
+      - name: Start local emulator and test real repository adapter
+        run: |
+          gcloud emulators firestore start --host-port=127.0.0.1:8787 --project=your-gcp-project-id --quiet > /tmp/firestore.log 2>&1 &
+          for attempt in $(seq 1 45); do
+            if curl -s http://127.0.0.1:8787/ > /dev/null; then break; fi
+            sleep 1
+          done
+          uv run python -m pytest tests/integration -q

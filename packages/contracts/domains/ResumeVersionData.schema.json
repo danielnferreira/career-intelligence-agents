@@ -1,0 +1,235 @@
+{
+  "$defs": {
+    "Language": {
+      "enum": [
+        "PT",
+        "EN"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "ResumeDiff": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,128}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "section": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Section",
+          "type": "string"
+        },
+        "base_text": {
+          "maxLength": 10000,
+          "title": "Base Text",
+          "type": "string"
+        },
+        "tailored_text": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Tailored Text",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "MODIFIED",
+            "UNCHANGED",
+            "ADDED",
+            "REMOVED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_-]{1,128}$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "section",
+        "base_text",
+        "tailored_text",
+        "status",
+        "evidence_ids"
+      ],
+      "title": "ResumeDiff",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version_id": {
+      "pattern": "^[A-Za-z0-9_-]{1,128}$",
+      "title": "Version Id",
+      "type": "string"
+    },
+    "job_id": {
+      "pattern": "^[A-Za-z0-9_-]{1,128}$",
+      "title": "Job Id",
+      "type": "string"
+    },
+    "job_snapshot_id": {
+      "pattern": "^[A-Za-z0-9_-]{1,128}$",
+      "title": "Job Snapshot Id",
+      "type": "string"
+    },
+    "profile_version": {
+      "minimum": 1,
+      "title": "Profile Version",
+      "type": "integer"
+    },
+    "template_id": {
+      "pattern": "^[A-Za-z0-9_-]{1,128}$",
+      "title": "Template Id",
+      "type": "string"
+    },
+    "language": {
+      "$ref": "#/$defs/Language"
+    },
+    "evidence_ids": {
+      "items": {
+        "pattern": "^[A-Za-z0-9_-]{1,128}$",
+        "type": "string"
+      },
+      "maxItems": 1000,
+      "minItems": 1,
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "changes": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Changes",
+      "type": "array"
+    },
+    "model_used": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Model Used",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "factual_qa": {
+      "const": "passed",
+      "title": "Factual Qa",
+      "type": "string"
+    },
+    "text_qa": {
+      "const": "passed",
+      "title": "Text Qa",
+      "type": "string"
+    },
+    "visual_qa": {
+      "const": "passed",
+      "title": "Visual Qa",
+      "type": "string"
+    },
+    "expected_page_count": {
+      "default": 4,
+      "maximum": 20,
+      "minimum": 1,
+      "title": "Expected Page Count",
+      "type": "integer"
+    },
+    "diff_segments": {
+      "items": {
+        "$ref": "#/$defs/ResumeDiff"
+      },
+      "maxItems": 500,
+      "title": "Diff Segments",
+      "type": "array"
+    },
+    "object_key": {
+      "title": "Object Key",
+      "type": "string"
+    },
+    "filename": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,100}\\.pdf$",
+      "title": "Filename",
+      "type": "string"
+    },
+    "page_count": {
+      "maximum": 20,
+      "minimum": 1,
+      "title": "Page Count",
+      "type": "integer"
+    },
+    "size": {
+      "exclusiveMinimum": 0,
+      "title": "Size",
+      "type": "integer"
+    },
+    "approval": {
+      "default": "needs_human_review",
+      "enum": [
+        "needs_human_review",
+        "approved"
+      ],
+      "title": "Approval",
+      "type": "string"
+    },
+    "approved_by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Approved By"
+    },
+    "approved_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Approved At"
+    }
+  },
+  "required": [
+    "version_id",
+    "job_id",
+    "job_snapshot_id",
+    "profile_version",
+    "template_id",
+    "language",
+    "evidence_ids",
+    "changes",
+    "model_used",
+    "sha256",
+    "factual_qa",
+    "text_qa",
+    "visual_qa",
+    "object_key",
+    "filename",
+    "page_count",
+    "size"
+  ],
+  "title": "ResumeVersionData",
+  "type": "object"
+}

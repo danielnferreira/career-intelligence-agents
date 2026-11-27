@@ -1,0 +1,96 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {
+      "pattern": "^[A-Za-z0-9_-]{1,128}$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "agent": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Agent",
+      "type": "string"
+    },
+    "model": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Model",
+      "type": "string"
+    },
+    "input_tokens": {
+      "minimum": 0,
+      "title": "Input Tokens",
+      "type": "integer"
+    },
+    "output_tokens": {
+      "minimum": 0,
+      "title": "Output Tokens",
+      "type": "integer"
+    },
+    "estimated_cost_usd": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Estimated Cost Usd"
+    },
+    "usage_known": {
+      "default": true,
+      "title": "Usage Known",
+      "type": "boolean"
+    },
+    "billed_cost_usd": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Billed Cost Usd"
+    },
+    "latency_ms": {
+      "minimum": 0,
+      "title": "Latency Ms",
+      "type": "number"
+    },
+    "success": {
+      "title": "Success",
+      "type": "boolean"
+    },
+    "error_code": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Z0-9_]{1,80}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error Code"
+    }
+  },
+  "required": [
+    "run_id",
+    "agent",
+    "model",
+    "input_tokens",
+    "output_tokens",
+    "latency_ms",
+    "success"
+  ],
+  "title": "UsageEventData",
+  "type": "object"
+}

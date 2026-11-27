@@ -1,0 +1,111 @@
+{
+  "$defs": {
+    "Language": {
+      "enum": [
+        "PT",
+        "EN"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "PageText": {
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "text": {
+          "maxLength": 500000,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "page",
+        "text"
+      ],
+      "title": "PageText",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "size": {
+      "exclusiveMinimum": 0,
+      "maximum": 10485760,
+      "title": "Size",
+      "type": "integer"
+    },
+    "mime_type": {
+      "const": "application/pdf",
+      "title": "Mime Type",
+      "type": "string"
+    },
+    "page_count": {
+      "maximum": 20,
+      "minimum": 1,
+      "title": "Page Count",
+      "type": "integer"
+    },
+    "language": {
+      "$ref": "#/$defs/Language"
+    },
+    "object_key": {
+      "title": "Object Key",
+      "type": "string"
+    },
+    "filename": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,100}\\.pdf$",
+      "title": "Filename",
+      "type": "string"
+    },
+    "source": {
+      "const": "authenticated_upload",
+      "title": "Source",
+      "type": "string"
+    },
+    "pages": {
+      "items": {
+        "$ref": "#/$defs/PageText"
+      },
+      "maxItems": 20,
+      "title": "Pages",
+      "type": "array"
+    },
+    "trust": {
+      "const": "untrusted_source_data",
+      "title": "Trust",
+      "type": "string"
+    },
+    "evidence_review": {
+      "default": "pending",
+      "enum": [
+        "pending",
+        "reviewed"
+      ],
+      "title": "Evidence Review",
+      "type": "string"
+    }
+  },
+  "required": [
+    "sha256",
+    "size",
+    "mime_type",
+    "page_count",
+    "language",
+    "object_key",
+    "filename",
+    "source",
+    "trust"
+  ],
+  "title": "ResumeTemplateData",
+  "type": "object"
+}

@@ -1,0 +1,85 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "region": {
+      "default": "BR",
+      "title": "Region",
+      "type": "string"
+    },
+    "hybrid_city": {
+      "default": "Niter\u00f3i - RJ",
+      "maxLength": 200,
+      "title": "Hybrid City",
+      "type": "string"
+    },
+    "auto_draft_opt_in": {
+      "default": false,
+      "title": "Auto Draft Opt In",
+      "type": "boolean"
+    },
+    "retention_days": {
+      "default": 180,
+      "maximum": 730,
+      "minimum": 30,
+      "title": "Retention Days",
+      "type": "integer"
+    },
+    "modalities": {
+      "default": [
+        "remote"
+      ],
+      "items": {
+        "enum": [
+          "remote",
+          "hybrid",
+          "onsite"
+        ],
+        "type": "string"
+      },
+      "maxItems": 3,
+      "title": "Modalities",
+      "type": "array"
+    },
+    "minimum_match": {
+      "default": 80,
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Minimum Match",
+      "type": "integer"
+    },
+    "roles": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Roles",
+      "type": "array"
+    },
+    "timezone": {
+      "const": "America/Sao_Paulo",
+      "default": "America/Sao_Paulo",
+      "title": "Timezone",
+      "type": "string"
+    },
+    "schedule": {
+      "const": "0 9 * * 1-5",
+      "default": "0 9 * * 1-5",
+      "title": "Schedule",
+      "type": "string"
+    },
+    "schedule_enabled": {
+      "default": false,
+      "title": "Schedule Enabled",
+      "type": "boolean"
+    },
+    "excluded_sources": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Excluded Sources",
+      "type": "array"
+    }
+  },
+  "title": "Preferences",
+  "type": "object"
+}

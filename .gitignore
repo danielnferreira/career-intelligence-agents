@@ -1,0 +1,69 @@
+# === Sensitive CVs, Candidate Evidence, PII & Credentials (NEVER COMMIT) ===
+*.pdf
+uploads/**/*.pdf
+*CV_Candidate*
+*profile_evidence*.json
+docs/**/profile_evidence*.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+service-account*.json
+adc*.json
+*credentials*.json
+*secret*.json
+scratch/
+*.sqlite
+*.sqlite3
+
+# === Node / Frontend ===
+node_modules/
+.svelte-kit/
+build/
+dist/
+.vercel/
+.output/
+*.tsbuildinfo
+
+# === Python / Agents / Backend ===
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# === Infrastructure / Terraform ===
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+
+# === Testing / QA Artifacts ===
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+coverage/
+
+# === OS & Editor ===
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.idea/
+.vscode/*.log
+*service-account*.json
+.local/
+tmp/
+output/

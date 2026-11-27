@@ -1,0 +1,29 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "locale": {
+      "default": "pt-BR",
+      "enum": [
+        "pt-BR",
+        "en"
+      ],
+      "title": "Locale",
+      "type": "string"
+    },
+    "consent_version": {
+      "title": "Consent Version",
+      "type": "string"
+    },
+    "consent_at": {
+      "format": "date-time",
+      "title": "Consent At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "consent_version",
+    "consent_at"
+  ],
+  "title": "UserData",
+  "type": "object"
+}

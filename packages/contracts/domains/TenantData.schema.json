@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "owner_id": {
+      "title": "Owner Id",
+      "type": "string"
+    },
+    "kind": {
+      "const": "personal",
+      "default": "personal",
+      "title": "Kind",
+      "type": "string"
+    },
+    "retention_days": {
+      "default": 365,
+      "maximum": 3650,
+      "minimum": 1,
+      "title": "Retention Days",
+      "type": "integer"
+    },
+    "download_name_pt": {
+      "default": "CV_Candidate_2026_PT.pdf",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,100}\\.pdf$",
+      "title": "Download Name Pt",
+      "type": "string"
+    },
+    "download_name_en": {
+      "default": "CV_Candidate_2026_EN.pdf",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,100}\\.pdf$",
+      "title": "Download Name En",
+      "type": "string"
+    }
+  },
+  "required": [
+    "owner_id"
+  ],
+  "title": "TenantData",
+  "type": "object"
+}

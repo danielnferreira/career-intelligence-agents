@@ -1,0 +1,637 @@
+type AgentDagNode {
+  id: String!
+  label: String!
+  status: String!
+  modelUsed: String
+  latencyMs: Float
+  inputTokens: Int!
+  outputTokens: Int!
+  estimatedCostUsd: Float
+}
+
+type AgentLogEntry {
+  timestamp: DateTime!
+  level: String!
+  nodeId: String!
+  message: String!
+}
+
+type AgentRunRecord {
+  runId: ID!
+  version: Int!
+  correlationId: String!
+  workflowName: String!
+  trigger: String!
+  status: String!
+  startedAt: DateTime!
+  updatedAt: DateTime!
+  checkpointId: String
+  modelTier: String
+  totalTokens: Int!
+  estimatedCostUsd: Float
+  errorCode: String
+  errorMessage: String
+  nodes: [AgentDagNode!]!
+  sanitizedLogs: [AgentLogEntry!]!
+}
+
+type AgentUsage {
+  agentName: String!
+  runs: Int!
+  totalTokens: Int!
+  estimatedCostUsd: Float
+}
+
+type AgentView {
+  runId: String!
+  agent: String!
+  state: String!
+  startedAt: DateTime!
+  completedAt: DateTime
+  errorCode: String
+}
+
+type AiUsageSummary {
+  periodLabel: String!
+  monthlyBudgetUsd: Float
+  estimatedSpendUsd: Float
+  billedSpendUsd: Float
+  lastBillingSyncAt: DateTime
+  killSwitchActive: Boolean!
+  quotaStatus: String!
+  byModel: [ModelUsage!]!
+  byAgent: [AgentUsage!]!
+}
+
+type ApplicationResult {
+  id: ID!
+  stage: ApplicationStage!
+}
+
+enum ApplicationStage {
+  DISCOVERED
+  SHORTLISTED
+  CV_DRAFTING
+  CV_APPROVED
+  READY_TO_APPLY
+  APPLIED_MANUALLY
+  INTERVIEWING
+  OFFER
+  REJECTED
+  ARCHIVED
+}
+
+enum ApplicationStatus {
+  FOUND
+  SELECTED
+  PREPARING
+  READY
+  SENT
+  INTERVIEW
+  OFFER
+  REJECTED
+  ARCHIVED
+}
+
+type ApplicationView {
+  jobId: String!
+  status: ApplicationStatus!
+  manuallyConfirmed: Boolean!
+  stage: String
+  externalSubmissionUrl: String
+  submittedAt: DateTime
+  resumeVersionId: String
+  notes: String!
+}
+
+type BaseCvDocument {
+  id: ID!
+  language: DocumentLanguage!
+  filename: String!
+  sha256: String!
+  uploadedAt: DateTime!
+  pageCount: Int!
+  immutable: Boolean!
+}
+
+type CompensationView {
+  minimum: Float
+  maximum: Float
+  currency: String
+  period: String
+}
+
+type DashboardSummary {
+  activeVerifiedJobs: Int!
+  highFitJobsCount: Int!
+  cvsAwaitingReview: Int!
+  manualApplicationsActive: Int!
+  lastDiscoveryRunAt: DateTime
+  pipelineCounts: JSON!
+  priorityOpportunities: [Opportunity!]!
+  activeRuns: [AgentRunRecord!]!
+}
+
+"""Date with time (isoformat)"""
+scalar DateTime
+
+type DiffSegment {
+  id: String!
+  section: String!
+  baseText: String!
+  tailoredText: String!
+  status: String!
+  evidenceIds: [String!]!
+}
+
+enum DocumentLanguage {
+  PT
+  EN
+}
+
+type EvidenceCitation {
+  id: ID!
+  sourceDocumentId: ID!
+  sourceLanguage: DocumentLanguage!
+  sourcePage: Int!
+  section: String!
+  excerpt: String!
+  origin: String!
+  verifiedByUser: Boolean!
+}
+
+type EvidenceView {
+  documentId: String!
+  language: Language!
+  page: Int!
+  category: String!
+  section: String!
+  excerpt: String!
+  verified: Boolean!
+  userVerified: Boolean!
+  provenance: ProvenanceView!
+  company: String
+  role: String
+  startDate: String
+  endDate: String
+  metrics: [String!]!
+  technologies: [String!]!
+  certifications: [String!]!
+}
+
+type Identity {
+  userId: String!
+  tenantId: String!
+}
+
+"""
+The `JSON` scalar type represents JSON values as specified by [ECMA-404](https://ecma-international.org/wp-content/uploads/ECMA-404_2nd_edition_december_2017.pdf).
+"""
+scalar JSON @specifiedBy(url: "https://ecma-international.org/wp-content/uploads/ECMA-404_2nd_edition_december_2017.pdf")
+
+input JobFilterInput {
+  status: VerificationStatus = null
+  source: String = null
+  workMode: String = null
+  archived: Boolean = null
+  search: String = null
+}
+
+type JobRequirement {
+  id: ID!
+  text: String!
+  mandatory: Boolean!
+  matchedEvidenceIds: [String!]!
+  isGap: Boolean!
+}
+
+enum JobSort {
+  ID_ASC
+  NEWEST
+  OLDEST
+  TITLE
+}
+
+type JobView {
+  assessmentId: String
+  fitScore: Float
+  assessmentProfileVersion: Int
+  aiSummary: String
+  title: String!
+  company: String
+  description: String!
+  status: VerificationStatus!
+  salary: CompensationView
+  source: String!
+  contentHash: String!
+  verifiedAt: DateTime
+  canonicalUrl: String
+  location: String
+  workMode: String!
+  language: Language
+  archived: Boolean!
+  trust: String!
+}
+
+enum Language {
+  PT
+  EN
+}
+
+input ManualApplicationInput {
+  jobId: ID!
+  externalSubmissionUrl: String!
+  submittedAtIso: DateTime!
+  confirmed: Boolean! = false
+  attachedResumeVersionId: ID = null
+  notes: String! = ""
+}
+
+type MarketIntelligence {
+  sampleSize: Int!
+  periodStart: DateTime
+  periodEnd: DateTime
+  sources: [String!]!
+  limitations: [String!]!
+  salaryDisclosureRatePct: Float
+  skillCoverage: [SkillCoverage!]!
+  workModeBreakdown: [WorkModeCount!]!
+  sourceHealth: [SourceHealth!]!
+}
+
+type MarketView {
+  periodStart: DateTime!
+  periodEnd: DateTime!
+  sampleSize: Int!
+  sources: [String!]!
+  limitations: [String!]!
+  summary: String!
+}
+
+type MatchAssessmentView {
+  jobId: String!
+  jobSnapshotId: String!
+  profileVersion: Int!
+  weightsVersion: String!
+  confidence: Float!
+  fitScore: Float!
+  summary: String
+  assessments: [RequirementAssessmentView!]!
+  disclaimer: String!
+}
+
+type ModelUsage {
+  model: String!
+  calls: Int!
+  inputTokens: Int!
+  outputTokens: Int!
+  estimatedCostUsd: Float
+}
+
+type Mutation {
+  updateApplicationStage(jobId: ID!, stage: ApplicationStage!): ApplicationResult!
+  confirmManualApplication(input: ManualApplicationInput!): ApplicationResult!
+  triggerCvAdaptation(jobId: ID!, language: DocumentLanguage!): RunResult!
+  approveTailoredResume(resumeVersionId: ID!): TailoredResume!
+  importManualOpportunity(url: String!, rawDescription: String!, title: String = null, company: String = null): Opportunity!
+  deleteAccountCascade(confirmationToken: String!): PrivacyResult!
+  updateProfileV2(input: ProfileUpdateInput!, expectedVersion: Int!): MutationResult!
+  updateSearchPreferencesV2(input: SearchPreferencesInput!, expectedVersion: Int!): MutationResult!
+  registerTemplate(templateId: String!): MutationResult!
+  updateProfile(input: JSON!, expectedVersion: Int!): MutationResult!
+  updateSearchPreferences(input: JSON!, expectedVersion: Int!): MutationResult!
+  importJobDescription(input: JSON!): MutationResult!
+  startSearch(idempotencyKey: String!): MutationResult!
+  importJobUrl(url: String!, idempotencyKey: String!): MutationResult!
+  requestMatch(jobId: String!, idempotencyKey: String!): MutationResult!
+  requestResume(jobId: String!, idempotencyKey: String!): MutationResult!
+  requestResumeV2(jobId: String!, templateId: String!, idempotencyKey: String!): MutationResult!
+  cancelRun(runId: String!, expectedVersion: Int!): MutationResult!
+  retryRun(runId: String!, expectedVersion: Int!): MutationResult!
+  updateApplicationStatus(jobId: String!, status: String!, expectedVersion: Int!, manuallyConfirmed: Boolean! = false): MutationResult!
+  archiveJob(jobId: String!, expectedVersion: Int!): MutationResult!
+  approveResume(resumeVersionId: String!, expectedVersion: Int!): MutationResult!
+  deleteData(idempotencyKey: String!, confirmed: Boolean! = false): MutationResult!
+}
+
+type MutationError {
+  code: String!
+  message: String!
+}
+
+type MutationResult {
+  record: Record
+  error: MutationError
+}
+
+type Opportunity {
+  id: ID!
+  title: String!
+  company: String
+  atsSource: String!
+  canonicalUrl: String
+  verificationStatus: String!
+  verifiedAt: DateTime
+  verificationReason: String
+  workMode: String!
+  location: String
+  language: DocumentLanguage
+  fitScore: Float
+  confidenceScore: Float
+  gapsCount: Int!
+  mergedSourcesCount: Int!
+  postedAt: DateTime
+  discoveredAt: DateTime!
+  promptInjectionFlagged: Boolean!
+  salary: SalaryRange
+  stage: ApplicationStage!
+  sanitizedDescription: String!
+  aiSummary: String
+  requirements: [JobRequirement!]!
+  matchedEvidence: [EvidenceCitation!]!
+  gaps: [String!]!
+}
+
+input OpportunityFilterInput {
+  search: String = null
+  verificationStatus: String = null
+  workMode: String = null
+  source: String = null
+  minFitScore: Float = null
+  hasSalaryOnly: Boolean! = false
+  limit: Int! = 50
+}
+
+type Page {
+  nodes: [Record!]!
+  nextCursor: String
+}
+
+type PageTextView {
+  page: Int!
+  text: String!
+}
+
+type PreferencesView {
+  region: String!
+  hybridCity: String!
+  autoDraftOptIn: Boolean!
+  retentionDays: Int!
+  modalities: [String!]!
+  minimumMatch: Int!
+  roles: [String!]!
+  timezone: String!
+  schedule: String!
+  scheduleEnabled: Boolean!
+  excludedSources: [String!]!
+}
+
+type PrivacyResult {
+  operationId: ID!
+  accepted: Boolean!
+  deleted: Boolean!
+  status: String!
+  correlationId: String!
+}
+
+input ProfileUpdateInput {
+  displayName: String!
+  locale: String! = "pt-BR"
+  summary: String! = ""
+  consentVersion: String!
+}
+
+type ProfileView {
+  displayName: String!
+  locale: String!
+  summary: String!
+  consentVersion: String!
+  evidenceIds: [String!]!
+}
+
+type ProvenanceView {
+  source: String!
+  url: String
+  collectedAt: DateTime
+  verifiedAt: DateTime
+  excerpt: String
+  contentHash: String
+  sourceVersion: String
+}
+
+type QaCheckItem {
+  id: String!
+  label: String!
+  status: String!
+}
+
+type Query {
+  dashboardSummary: DashboardSummary!
+  opportunities(filter: OpportunityFilterInput = null): [Opportunity!]!
+  opportunity(id: ID!): Opportunity
+  tailoredResumes: [TailoredResume!]!
+  workflowRecords: [AgentRunRecord!]!
+  marketIntelligence: MarketIntelligence!
+  aiUsage: AiUsageSummary!
+  baseCvs: [BaseCvDocument!]!
+  evidenceCitations: [EvidenceCitation!]!
+  evidence(first: Int! = 20, after: String = null): Page!
+  resumeTemplates(first: Int! = 20, after: String = null): Page!
+  me: Identity!
+  profile: Record
+  searchPreferences: Record
+  job(id: String!): Record
+  jobs(first: Int! = 20, after: String = null, filter: JobFilterInput = null, sort: JobSort! = ID_ASC): Page!
+  resumeVersions(first: Int! = 20, after: String = null): Page!
+  workflowRuns(first: Int! = 20, after: String = null): Page!
+  agentRuns(first: Int! = 20, after: String = null): Page!
+  matchAssessments(first: Int! = 20, after: String = null): Page!
+  usage(first: Int! = 20, after: String = null): Page!
+  marketInsights(first: Int! = 20, after: String = null): Page!
+  applications(first: Int! = 20, after: String = null): Page!
+}
+
+type Record {
+  id: ID!
+  version: Int!
+  createdAt: String!
+  updatedAt: String!
+  data: JSON!
+  jobData: JobView
+  profileData: ProfileView
+  resumeData: ResumeVersionView
+  matchData: MatchAssessmentView
+  usageData: UsageView
+  workflowData: WorkflowView
+  evidenceData: EvidenceView
+  templateData: TemplateView
+  applicationData: ApplicationView
+  agentData: AgentView
+  marketData: MarketView
+  preferencesData: PreferencesView
+}
+
+type RequirementAssessmentView {
+  requirementId: String!
+  status: String!
+  evidenceIds: [String!]!
+  score: Float!
+  weight: Float!
+  rationale: String!
+}
+
+type ResumeDiffView {
+  id: String!
+  section: String!
+  baseText: String!
+  tailoredText: String!
+  status: String!
+  evidenceIds: [String!]!
+}
+
+type ResumeVersionView {
+  versionId: String!
+  jobId: String!
+  jobSnapshotId: String!
+  profileVersion: Int!
+  templateId: String!
+  language: Language!
+  evidenceIds: [String!]!
+  changes: [String!]!
+  modelUsed: String!
+  sha256: String!
+  factualQa: String!
+  textQa: String!
+  visualQa: String!
+  expectedPageCount: Int!
+  diffSegments: [ResumeDiffView!]!
+  objectKey: String!
+  filename: String!
+  pageCount: Int!
+  size: Int!
+  approval: String!
+  approvedBy: String
+  approvedAt: DateTime
+}
+
+type RunResult {
+  runId: ID!
+  status: String!
+}
+
+type SalaryRange {
+  min: Float
+  max: Float
+  currency: String
+  period: String
+  disclosed: Boolean!
+}
+
+input SearchPreferencesInput {
+  region: String! = "BR"
+  hybridCity: String! = "Niterói - RJ"
+  autoDraftOptIn: Boolean! = false
+  retentionDays: Int! = 180
+  modalities: [String!]! = ["remote"]
+  minimumMatch: Int! = 80
+  roles: [String!]! = [
+  "Senior IT Project Manager"
+  "Technical Program Manager"
+  "Delivery Manager"
+  "AI Project Manager"
+  "Program Manager"
+  "PMO"
+  "Agile Delivery Lead"
+]
+  timezone: String! = "America/Sao_Paulo"
+  schedule: String! = "0 9 * * 1-5"
+  scheduleEnabled: Boolean! = false
+  excludedSources: [String!]! = ["linkedin"]
+}
+
+type SkillCoverage {
+  skill: String!
+  demandCount: Int!
+  candidateHasEvidence: Boolean!
+}
+
+type SourceHealth {
+  source: String!
+  activeJobs: Int!
+  lastFetchedAt: DateTime
+  healthy: Boolean
+}
+
+type TailoredResume {
+  id: ID!
+  jobId: ID!
+  jobTitle: String!
+  company: String
+  language: DocumentLanguage!
+  versionNumber: Int!
+  officialFilename: String!
+  storageObjectKey: String!
+  sha256: String!
+  createdAt: DateTime!
+  factQaStatus: String!
+  visualQaStatus: String!
+  selectableTextVerified: Boolean!
+  pageCount: Int!
+  overflowDetected: Boolean!
+  approvalStatus: String!
+  approvedAt: DateTime
+  diffSegments: [DiffSegment!]!
+  factQaChecks: [QaCheckItem!]!
+  evidenceMap: [EvidenceCitation!]!
+}
+
+type TemplateView {
+  sha256: String!
+  size: Int!
+  mimeType: String!
+  pageCount: Int!
+  language: Language!
+  objectKey: String!
+  filename: String!
+  source: String!
+  pages: [PageTextView!]!
+  trust: String!
+  evidenceReview: String!
+}
+
+type UsageView {
+  runId: String!
+  agent: String!
+  model: String!
+  inputTokens: Int!
+  outputTokens: Int!
+  estimatedCostUsd: Float
+  usageKnown: Boolean!
+  billedCostUsd: Float
+  latencyMs: Float!
+  success: Boolean!
+  errorCode: String
+}
+
+enum VerificationStatus {
+  ACTIVE
+  CLOSED
+  UNKNOWN
+}
+
+type WorkModeCount {
+  mode: String!
+  count: Int!
+}
+
+type WorkflowView {
+  state: String!
+  attempts: Int!
+  leaseExpiresAt: DateTime
+  retryAfter: DateTime
+  lastErrorCode: String
+  tokenBudget: Int
+  usedTokens: Int!
+  completedAt: DateTime
+  resultVersionIds: [String!]!
+}

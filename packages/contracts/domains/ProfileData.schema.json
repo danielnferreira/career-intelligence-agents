@@ -1,0 +1,47 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "display_name": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Display Name",
+      "type": "string"
+    },
+    "locale": {
+      "default": "pt-BR",
+      "enum": [
+        "pt-BR",
+        "en"
+      ],
+      "title": "Locale",
+      "type": "string"
+    },
+    "summary": {
+      "default": "",
+      "maxLength": 10000,
+      "title": "Summary",
+      "type": "string"
+    },
+    "consent_version": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Consent Version",
+      "type": "string"
+    },
+    "evidence_ids": {
+      "items": {
+        "pattern": "^[A-Za-z0-9_-]{1,128}$",
+        "type": "string"
+      },
+      "maxItems": 1000,
+      "title": "Evidence Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "display_name",
+    "consent_version"
+  ],
+  "title": "ProfileData",
+  "type": "object"
+}

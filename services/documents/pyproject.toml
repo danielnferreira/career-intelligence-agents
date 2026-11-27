@@ -1,0 +1,32 @@
+[project]
+name = "documents-service"
+version = "0.1.0"
+description = "Immutable CV ingestion, collision-free GCS storage, faithful A4 executive PDF rendering, and automated Text/Visual QA for Agentes de Vagas."
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.7.0",
+    "pymupdf>=1.24.0",
+    "reportlab>=4.2.0",
+    "google-cloud-storage>=2.18.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "ruff>=0.6.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/documents_service"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

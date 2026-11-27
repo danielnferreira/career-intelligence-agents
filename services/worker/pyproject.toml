@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "career-worker"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "agents-runtime", "documents-service", "agentes-discovery",
+  "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "httpx>=0.28,<1",
+  "google-auth>=2.38,<3", "pydantic-settings>=2.8,<3",
+]
+
+[tool.uv.sources]
+agents-runtime = { path = "../agents", editable = true }
+documents-service = { path = "../documents", editable = true }
+agentes-discovery = { path = "../agents/discovery", editable = true }
+agentes-de-vagas-api = { path = "../..", editable = true }
+
+[dependency-groups]
+dev = ["pytest>=8,<9", "agentes-de-vagas-api"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/career_worker"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

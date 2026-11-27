@@ -1,0 +1,241 @@
+{
+  "$defs": {
+    "Language": {
+      "enum": [
+        "PT",
+        "EN"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "collected_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Collected At"
+        },
+        "verified_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verified At"
+        },
+        "excerpt": {
+          "anyOf": [
+            {
+              "maxLength": 100000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Excerpt"
+        },
+        "content_hash": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content Hash"
+        },
+        "source_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Version"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "document_id": {
+      "pattern": "^[A-Za-z0-9_-]{1,128}$",
+      "title": "Document Id",
+      "type": "string"
+    },
+    "language": {
+      "$ref": "#/$defs/Language"
+    },
+    "page": {
+      "maximum": 20,
+      "minimum": 1,
+      "title": "Page",
+      "type": "integer"
+    },
+    "category": {
+      "enum": [
+        "experience",
+        "skill",
+        "education",
+        "certification",
+        "metric",
+        "language",
+        "project",
+        "summary"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "section": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Section",
+      "type": "string"
+    },
+    "excerpt": {
+      "maxLength": 10000,
+      "minLength": 1,
+      "title": "Excerpt",
+      "type": "string"
+    },
+    "verified": {
+      "default": false,
+      "title": "Verified",
+      "type": "boolean"
+    },
+    "user_verified": {
+      "default": false,
+      "title": "User Verified",
+      "type": "boolean"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "company": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Company"
+    },
+    "role": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Role"
+    },
+    "start_date": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Start Date"
+    },
+    "end_date": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "End Date"
+    },
+    "metrics": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Metrics",
+      "type": "array"
+    },
+    "technologies": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Technologies",
+      "type": "array"
+    },
+    "certifications": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Certifications",
+      "type": "array"
+    }
+  },
+  "required": [
+    "document_id",
+    "language",
+    "page",
+    "category",
+    "section",
+    "excerpt",
+    "provenance"
+  ],
+  "title": "EvidenceData",
+  "type": "object"
+}

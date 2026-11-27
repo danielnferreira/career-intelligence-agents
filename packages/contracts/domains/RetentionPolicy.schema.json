@@ -1,0 +1,23 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "days": {
+      "default": 365,
+      "maximum": 3650,
+      "minimum": 1,
+      "title": "Days",
+      "type": "integer"
+    },
+    "purpose": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Purpose",
+      "type": "string"
+    }
+  },
+  "required": [
+    "purpose"
+  ],
+  "title": "RetentionPolicy",
+  "type": "object"
+}

@@ -1,0 +1,132 @@
+{
+  "$defs": {
+    "RequirementAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "requirement_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,128}$",
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "met",
+            "partial",
+            "gap",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_-]{1,128}$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        },
+        "weight": {
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "title": "Weight",
+          "type": "number"
+        },
+        "rationale": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "status",
+        "score",
+        "weight",
+        "rationale"
+      ],
+      "title": "RequirementAssessment",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "job_id": {
+      "pattern": "^[A-Za-z0-9_-]{1,128}$",
+      "title": "Job Id",
+      "type": "string"
+    },
+    "job_snapshot_id": {
+      "pattern": "^[A-Za-z0-9_-]{1,128}$",
+      "title": "Job Snapshot Id",
+      "type": "string"
+    },
+    "profile_version": {
+      "minimum": 1,
+      "title": "Profile Version",
+      "type": "integer"
+    },
+    "weights_version": {
+      "title": "Weights Version",
+      "type": "string"
+    },
+    "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "fit_score": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Fit Score",
+      "type": "number"
+    },
+    "summary": {
+      "anyOf": [
+        {
+          "maxLength": 2000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Summary"
+    },
+    "assessments": {
+      "items": {
+        "$ref": "#/$defs/RequirementAssessment"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Assessments",
+      "type": "array"
+    },
+    "disclaimer": {
+      "default": "Estimated evidence alignment; not hiring probability or an official ATS score.",
+      "title": "Disclaimer",
+      "type": "string"
+    }
+  },
+  "required": [
+    "job_id",
+    "job_snapshot_id",
+    "profile_version",
+    "weights_version",
+    "confidence",
+    "fit_score",
+    "assessments"
+  ],
+  "title": "MatchAssessmentData",
+  "type": "object"
+}
