@@ -18,6 +18,23 @@
 
 ---
 
+## Interface Preview (Synthetic Demo Data)
+
+<table>
+  <tr>
+    <td width="50%">
+      <strong>Executive Dashboard</strong><br/>
+      <img src="docs/assets/dashboard-preview.png" alt="Executive Dashboard Preview (Synthetic Data)" />
+    </td>
+    <td width="50%">
+      <strong>Opportunities &amp; AI Evidence Inspector</strong><br/>
+      <img src="docs/assets/opportunities-preview.png" alt="Opportunities and AI Evidence Inspector Preview (Synthetic Data)" />
+    </td>
+  </tr>
+</table>
+
+---
+
 ## System Architecture
 
 ```mermaid
